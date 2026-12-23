@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cristiano Verly</title>
+<meta name="claude:search" content="A personal portfolio website for a computer science student. A cobalt-blue hero shows a heartbeat-style signal line where each beat is a project from the year; visitors click a beat or scroll a drawn timeline of AI projects, competitions, committee experience, education and skills, then copy an email to get in touch. Similar to a developer résumé site or personal landing page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --cobalt:#2337E6;--citron:#DDF247;
+  --bg:light-dark(#FFFFFF,#0A1040);
+  --ink:light-dark(#0D1233,#EEF0FF);
+  --soft:light-dark(#4A5175,#AAB1DC);
+  --rule:light-dark(#DADDEB,#27317A);
+  --accent:light-dark(#2337E6,#DDF247);
+  --tint:light-dark(#EEF0FD,#121B5C)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--citron);outline-offset:3px;border-radius:4px}
+main :focus-visible{outline-color:var(--accent)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,48px)}
+h2{font-size:clamp(34px,5vw,52px);line-height:1.05;font-weight:800;letter-spacing:-.02em;margin:0 0 .3em}
+h3{font-size:22px;line-height:1.2;font-weight:700;margin:0;letter-spacing:-.01em}
+p{margin:0 0 1em;max-width:66ch}
+
+/* hero */
+.hero{background:var(--cobalt);color:#fff;min-height:100svh;display:grid;grid-template-rows:auto auto minmax(240px,1fr) auto;position:relative}
+nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:20px;flex-wrap:wrap}
+nav .me{font-weight:800;text-decoration:none;font-size:18px}
+nav ul{list-style:none;display:flex;gap:4px;margin:0;padding:0;flex-wrap:wrap}
+nav ul a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;text-decoration:none;font-weight:500;border-radius:22px}
+nav ul a:hover{background:rgba(255,255,255,.14)}
+.intro{padding-top:clamp(24px,7vh,80px)}
+h1{font-size:clamp(56px,12.5vw,176px);line-height:.88;font-weight:900;letter-spacing:-.045em;margin:0 0 .22em}
+h1 .w{display:block;overflow:hidden;padding-bottom:.04em}
+h1 .w span{display:inline-block;animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{transform:translateY(105%)}to{transform:none}}
+.lede{font-size:clamp(18px,2vw,22px);line-height:1.45;max-width:36ch;color:#E3E7FF;animation:fade .8s .7s both}
+.acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px;animation:fade .8s .85s both}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:24px;font:600 16px/1 inherit;text-decoration:none;border:2px solid #fff;cursor:pointer;background:none;color:inherit;transition:background .2s,color .2s}
+.btn.fill{background:var(--citron);border-color:var(--citron);color:#0D1233}
+.btn:hover{background:#fff;color:var(--cobalt)}
+.btn.fill:hover{background:#fff;border-color:#fff}
+.signal{position:relative;margin-top:16px}
+.signal svg{display:block;width:100%;height:100%;min-height:240px;overflow:visible}
+.trace{fill:none;stroke:var(--citron);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.axis text{fill:rgba(255,255,255,.62);font:500 13px "Schibsted Grotesk",sans-serif}
+.beat text{fill:#fff;font:700 15px "Schibsted Grotesk",sans-serif;transition:fill .2s}
+.beat circle{fill:var(--citron);transition:r .2s}
+.beat:hover text,.beat:focus text{fill:var(--citron)}
+.beat:hover circle,.beat:focus circle{r:7}
+.beat{opacity:0;transition:opacity .4s}
+.beat.on{opacity:1}
+.pulse{fill:#fff;filter:drop-shadow(0 0 6px var(--citron))}
+.cap{font-size:14px;color:#C9D0FF;padding:6px 0 22px;margin:0}
+
+/* sections */
+section{padding-block:clamp(64px,10vw,120px)}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(24px,5vw,80px);align-items:start}
+.about .big{font-size:clamp(22px,2.6vw,30px);line-height:1.35;font-weight:500;letter-spacing:-.01em;max-width:30ch;margin:0}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:24px;margin-top:40px;padding-top:24px;border-top:2px solid var(--ink)}
+.facts b{display:block;font-size:clamp(32px,4vw,44px);line-height:1;font-weight:800;color:var(--accent);letter-spacing:-.02em}
+.facts span{font-size:15px;color:var(--soft)}
+
+/* timeline */
+.work{background:var(--tint)}
+.work header{margin-bottom:48px}
+.work header p{color:var(--soft)}
+.tl{position:relative;list-style:none;margin:0;padding:0}
+.tl::before,.spine{content:"";position:absolute;left:calc(150px + 15px);top:8px;bottom:8px;width:3px;background:var(--rule);border-radius:2px}
+.spine{background:var(--accent);transform-origin:top;transform:scaleY(var(--p,0))}
+.tl>li{display:grid;grid-template-columns:150px 33px minmax(0,1fr);gap:0 0;padding-bottom:56px;position:relative}
+.tl>li:last-child{padding-bottom:0}
+.when{font-weight:600;font-size:15px;color:var(--soft);padding-top:3px;padding-right:16px;text-align:right}
+.node{width:19px;height:19px;border-radius:50%;margin:5px 0 0 7px;background:var(--bg);border:3px solid var(--rule);position:relative;z-index:1;transition:border-color .3s,background .3s,transform .3s}
+li.lit .node{border-color:var(--accent);background:var(--accent);transform:scale(1.15)}
+.item{padding-left:18px;transition:opacity .6s,transform .6s}
+.js .tl>li:not(.lit) .item{opacity:.25;transform:translateX(12px)}
+.item .sub{font-size:17px;color:var(--soft);margin:.25em 0 .7em;font-weight:500}
+.item ul{margin:0 0 14px;padding-left:1.1em;max-width:66ch}
+.item li{margin-bottom:.35em}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{font-size:14px;font-weight:600;padding:4px 12px;border-radius:16px;border:1.5px solid var(--rule)}
+.chips .st{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+
+/* experience */
+.exp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:0 clamp(24px,5vw,72px)}
+.exp article{border-top:2px solid var(--ink);padding:22px 0 36px}
+.exp .sub{color:var(--soft);font-size:15px;font-weight:500;margin:.3em 0 .8em}
+.exp ul{margin:0;padding-left:1.1em}
+.exp li{margin-bottom:.3em}
+
+/* edu + skills */
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:56px clamp(24px,5vw,72px)}
+.edu article{margin-bottom:28px}
+.edu .yr{color:var(--accent);font-weight:700;font-size:15px}
+.edu p{color:var(--soft);margin:.3em 0 0}
+.skills h3{font-size:17px;color:var(--soft);font-weight:600;margin-bottom:10px}
+.words{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 32px;padding:0;list-style:none}
+.words li{font-size:clamp(24px,3vw,34px);font-weight:800;letter-spacing:-.02em;line-height:1.2}
+.words.soft li{font-weight:500}
+
+/* contact */
+.contact{background:var(--cobalt);color:#fff;padding-block:clamp(72px,11vw,140px) 32px}
+.contact h2{font-size:clamp(40px,7vw,88px);max-width:14ch}
+.contact .mail{font-size:clamp(20px,3.4vw,40px);font-weight:700;overflow-wrap:anywhere;display:inline-block;margin:.2em 0 .6em;text-decoration-color:var(--citron);text-decoration-thickness:3px;text-underline-offset:6px}
+.contact .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.contact .tel{font-size:18px;color:#E3E7FF;margin-top:24px}
+.toast{font-size:15px;color:var(--citron);min-height:1.6em;margin:8px 0 0}
+footer{margin-top:80px;padding-top:20px;border-top:1px solid rgba(255,255,255,.3);font-size:14px;color:#C9D0FF;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+@media(max-width:720px){
+  .about{grid-template-columns:minmax(0,1fr)}
+  .tl::before,.spine{left:8px}
+  .tl>li{grid-template-columns:33px minmax(0,1fr)}
+  .when{grid-column:2;grid-row:1;text-align:left;padding:0 0 4px 18px}
+  .node{grid-column:1;grid-row:1;margin-left:-1px}
+  .item{grid-column:2}
+  nav ul a{padding:0 9px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+  .js .tl>li:not(.lit) .item{opacity:1;transform:none}
+  .spine{transform:none}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <nav class="wrap" aria-label="Main">
+    <a class="me" href="#top" id="top">Cristiano Verly</a>
+    <ul>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <div class="wrap intro">
+    <h1 aria-label="Cristiano Verly"><span class="w"><span>Cristiano</span></span><span class="w"><span style="animation-delay:.12s">Verly</span></span></h1>
+    <p class="lede">Computer Science student at BINUS, working in teams that build AI for small businesses, factories and everyday health.</p>
+    <div class="acts">
+      <a class="btn fill" href="#projects">See my projects</a>
+      <a class="btn" href="#contact">Get in touch</a>
+    </div>
+  </div>
+  <div class="wrap signal" aria-label="2026 timeline: each beat is a project or competition">
+    <svg id="sig" role="img" aria-labelledby="sigt"><title id="sigt">A heartbeat line across 2026 with beats for FIND IT in May, AI Waste Guardian in June, CALMA in September and SIDEKICK in November</title></svg>
+  </div>
+  <p class="wrap cap">My 2026 so far. Each beat is a project or competition; select one to read about it.</p>
+</header>
+
+<main>
+  <section class="wrap about" id="about" aria-labelledby="ah">
+    <h2 id="ah">About me</h2>
+    <div>
+      <p class="big">I'm interested in software development, web development and AI. I enjoy exploring new things, solving problems and working with others.</p>
+      <p style="margin-top:1.2em;color:var(--soft)">I've learned the basics of C, HTML and CSS. I'm always looking for opportunities to learn, improve my skills and gain experience through projects and teamwork.</p>
+      <div class="facts">
+        <div><b>5</b><span>projects and competitions in 2026</span></div>
+        <div><b>4</b><span>committee and leadership roles</span></div>
+        <div><b>2029</b><span>expected graduation, BINUS</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="work" id="projects" aria-labelledby="ph">
+    <div class="wrap">
+      <header>
+        <h2 id="ph">Projects</h2>
+        <p>Newest first. My part in each project is described under it.</p>
+      </header>
+      <ol class="tl" id="tl"></ol>
+    </div>
+  </section>
+
+  <section class="wrap" id="experience" aria-labelledby="eh">
+    <h2 id="eh">Committee and leadership</h2>
+    <p style="color:var(--soft);margin-bottom:40px">Event work and training programmes from 2026.</p>
+    <div class="exp" id="exp"></div>
+  </section>
+
+  <section class="wrap two" id="skills" aria-labelledby="sh">
+    <div class="edu">
+      <h2>Education</h2>
+      <article>
+        <div class="yr">2025 – 2029</div>
+        <h3>Bachelor's degree in Computer Science</h3>
+        <p>Bina Nusantara University (BINUS)</p>
+      </article>
+      <article>
+        <div class="yr">High school diploma</div>
+        <h3>Kurikulum Merdeka</h3>
+        <p>Focus on advanced mathematics, physics, economics and sociology</p>
+      </article>
+    </div>
+    <div class="skills">
+      <h2 id="sh">Skills</h2>
+      <h3>Hard skills</h3>
+      <ul class="words"><li>C</li><li>Java (basic)</li><li>HTML</li><li>CSS</li><li>Microsoft Office</li></ul>
+      <h3>Soft skills</h3>
+      <ul class="words soft"><li>Discipline</li><li>Teamwork</li><li>Time management</li><li>Communication</li></ul>
+    </div>
+  </section>
+</main>
+
+<section class="contact" id="contact" aria-labelledby="ch">
+  <div class="wrap">
+    <h2 id="ch">Let's work on something together</h2>
+    <p style="color:#E3E7FF">Always looking for opportunities to learn and gain experience through projects and teamwork.</p>
+    <a class="mail" href="mailto:cristiano.verly@binus.ac.id">cristiano.verly@binus.ac.id</a>
+    <div class="row">
+      <button class="btn fill" id="copy" type="button">Copy email</button>
+    </div>
+    <p class="toast" id="toast" role="status" aria-live="polite"></p>
+    <p class="tel">Phone: +895-7025-07384</p>
+    <footer><span>Cristiano Verly, 2026</span><a href="#top">Back to top</a></footer>
+  </div>
+</section>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.documentElement.classList.add('js');
+
+const projects=[
+  {id:'sidekick',when:'Nov 2026 – now',name:'SIDEKICK',sub:'Multi-agent AI for business insights, ARKAVIDIA 11.0',
+   pts:['A multi-agent AI platform that lets small businesses test product ideas on AI-simulated buyer personas before launch, then track sales, reviews and inventory after it.','I contributed to ideation and product concept, and helped design the AI agent workflow.'],
+   tags:['In development','Multi-agent AI','Product concept']},
+  {id:'calma',when:'Sep 2026 – now',name:'CALMA',sub:'AI-powered smartwatch for personal stress monitoring, JOINTS 2026',
+   pts:["A smartwatch system that learns each user's own heart-rate baseline, checks possible stress with the user, and suggests recovery activities based on the results.",'I contributed to ideation and helped develop the AI stress-detection feature.','I designed the UI prototypes in Figma and helped build them in HTML.'],
+   tags:['In development','Stress detection','Figma','HTML']},
+  {id:'waste',when:'Jun – Aug 2026',name:'AI Waste Guardian',sub:'AI decision support for manufacturing businesses, COMPFEST AI Innovation Challenge 2026',
+   pts:['An AI system that spots product defects with computer vision (YOLOv11), finds the root causes of production waste, predicts waste risk and ranks corrective actions.','I contributed to ideation and helped develop the AI models.'],
+   tags:['Early prototype','Computer vision','YOLOv11']},
+  {id:'findit',when:'May 2026',name:'FIND IT! 2026',sub:'Competitive programming, KMTETI, Faculty of Engineering, Universitas Gadjah Mada',
+   pts:['Competed in a national competitive programming contest, solving algorithm problems under strict time limits.','Put problem-solving, data structures and algorithm design into practice.'],
+   tags:['Competition','Algorithms','Data structures']},
+  {id:'tutorin',when:'Course project',name:'TutorIn',sub:'Peer-to-peer tutoring platform, Human-Computer Interaction at BINUS, team of 5',
+   pts:['A web platform where students find a tutor by subject, chat privately and book flexible one-on-one sessions.','I contributed to ideation and helped build the HTML interface.'],
+   tags:['Course project','Web','HCI']}
+];
+const exp=[
+  {name:'HISHOT, promotion division staff',sub:'Event committee, 2026',pts:['Promoted the event to students and the target audience.','Supported promotional activities and shared event information.','Worked with the team to raise awareness and participation.']},
+  {name:'TECHNO, technical team member',sub:'Event committee, 2026',pts:['Supported the technical needs of the event.','Prepared and checked equipment before and during the event.','Worked with the technical team to keep the event running smoothly.']},
+  {name:'LDKCP 2026: Enter the Game, Lead the Journey',sub:'Participant',pts:['Built leadership, teamwork and communication skills through group activities and organisational training.']},
+  {name:'HILET 2026: Interstellar Leadership Mission',sub:'Participant, Buram (promotion) division',pts:['Planned and carried out promotional activities with my division.','Completed shared tasks and goals through group-based activities.']}
+];
+
+const tl=document.getElementById('tl');
+tl.innerHTML='<div class="spine" id="spine" aria-hidden="true"></div>'+projects.map(p=>`<li id="p-${p.id}">
+  <div class="when">${esc(p.when)}</div><div class="node" aria-hidden="true"></div>
+  <div class="item"><h3>${esc(p.name)}</h3><p class="sub">${esc(p.sub)}</p>
+  <ul>${p.pts.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
+  <div class="chips">${p.tags.map((t,i)=>`<span${i?'':' class="st"'}>${esc(t)}</span>`).join('')}</div></div></li>`).join('');
+document.getElementById('exp').innerHTML=exp.map(e=>`<article><h3>${esc(e.name)}</h3><p class="sub">${esc(e.sub)}</p><ul>${e.pts.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></article>`).join('');
+
+/* timeline spine follows scroll */
+const spine=document.getElementById('spine');
+const items=[...tl.children].filter(n=>n.tagName==='LI');
+const onScroll=()=>{
+  const r=tl.getBoundingClientRect(), line=innerHeight*.6;
+  const p=Math.max(0,Math.min(1,(line-r.top)/r.height));
+  spine.style.setProperty('--p',p.toFixed(4));
+  for(const li of items){ if(li.getBoundingClientRect().top+12<line) li.classList.add('lit'); else li.classList.remove('lit'); }
+};
+if(reduce){items.forEach(li=>li.classList.add('lit'))}
+else{addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll()}
+addEventListener('hashchange',()=>{const li=document.getElementById(location.hash.slice(1));if(li&&items.includes(li))li.classList.add('lit')});
+
+/* hero signal */
+const svg=document.getElementById('sig');
+const NS='http://www.w3.org/2000/svg';
+const beats=[{m:4.5,id:'findit',t:'FIND IT'},{m:5.5,id:'waste',t:'Waste Guardian'},{m:8.5,id:'calma',t:'CALMA'},{m:10.5,id:'sidekick',t:'SIDEKICK'}];
+const months='JFMAMJJASOND'.split('');
+let path,dot,raf,drawn=false;
+const draw=()=>{
+  const w=svg.clientWidth,h=Math.max(svg.clientHeight,240);
+  if(!w)return;
+  const pad=8,base=h*.58,amp=Math.min(h*.42,150),x=m=>pad+m/12*(w-2*pad);
+  const s=Math.min(1,w/700)*.6+.4;
+  let d=`M0 ${base}`;
+  for(const b of beats){
+    const c=x(b.m);
+    d+=` L${c-26*s} ${base} Q${c-19*s} ${base-9*s} ${c-12*s} ${base} L${c-5*s} ${base+8*s} L${c} ${base-amp} L${c+6*s} ${base+20*s} L${c+11*s} ${base} Q${c+21*s} ${base-14*s} ${c+31*s} ${base}`;
+  }
+  d+=` L${w} ${base}`;
+  const lab=(b,i)=>{const c=x(b.m),up=i%2===0,y=up?base-amp-16:base+44;
+    return `<a class="beat" href="#p-${b.id}" data-i="${i}" aria-label="${esc(b.t)}"><circle cx="${c}" cy="${base-amp}" r="5"/><text x="${c}" y="${y}" text-anchor="middle">${esc(b.t)}</text></a>`};
+  svg.innerHTML=`<title id="sigt">${esc(svg.querySelector('title')?.textContent||'')}</title>
+   <g class="axis">${months.map((m,i)=>`<text x="${x(i+.5)}" y="${h-6}" text-anchor="middle">${m}</text>`).join('')}<text x="${pad}" y="${h-26}" style="font-weight:700;fill:#fff">2026</text></g>
+   <path class="trace" d="${d}"/>${beats.map(lab).join('')}<circle class="pulse" r="0"/>`;
+  path=svg.querySelector('.trace');dot=svg.querySelector('.pulse');
+  const len=path.getTotalLength(),labs=[...svg.querySelectorAll('.beat')];
+  if(reduce||drawn){labs.forEach(l=>l.classList.add('on'));return}
+  drawn=true;
+  path.style.strokeDasharray=len;path.style.strokeDashoffset=len;
+  path.getBoundingClientRect();
+  path.style.transition='stroke-dashoffset 2.2s cubic-bezier(.5,0,.3,1) .5s';
+  path.style.strokeDashoffset=0;
+  labs.forEach((l,i)=>setTimeout(()=>l.classList.add('on'),500+2200*(x(beats[i].m)/w)));
+  setTimeout(()=>{path.style.strokeDasharray='';startPulse()},2900);
+};
+const startPulse=()=>{
+  cancelAnimationFrame(raf);
+  const dur=4200,gap=2600;let t0=performance.now();
+  const tick=now=>{
+    if(!path||!path.isConnected){return}
+    const e=(now-t0)%(dur+gap);
+    if(e<dur){const L=path.getTotalLength(),pt=path.getPointAtLength(L*e/dur);dot.setAttribute('cx',pt.x);dot.setAttribute('cy',pt.y);dot.setAttribute('r',4.5)}
+    else dot.setAttribute('r',0);
+    raf=requestAnimationFrame(tick);
+  };
+  raf=requestAnimationFrame(tick);
+};
+const sigRO=new ResizeObserver(()=>{draw();if(!reduce&&path&&!path.style.strokeDashoffset)startPulse()});
+sigRO.observe(svg);
+
+/* copy email */
+const toast=document.getElementById('toast');
+document.getElementById('copy').addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText('cristiano.verly@binus.ac.id');toast.textContent='Email copied.'}
+  catch{toast.textContent='Copy is blocked here. Select the address above and copy it.'}
+});
+}
+</script>
+</body>
+</html>
